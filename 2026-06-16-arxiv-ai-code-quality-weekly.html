@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>arXiv Digest · Risks & Quality of AI-Generated Code · June 9–16, 2026 · Explyt</title>
+  <meta name="description" content="Scientific arXiv papers from the week of June 9–16, 2026 on the risks and quality of AI-generated code. A curated selection by Explyt with an angle for every paper.">
+  <style>
+    :root{
+      --purple:#7843FF;
+      --purple-deep:#4d409b;
+      --purple-soft:#7560e1;
+      --ink:#1f2023;
+      --muted:#5f6470;
+      --cream:#f7f4ee;
+      --lilac:#ebe7ff;
+      --line:#ded8f8;
+      --white:#ffffff;
+      --radius:24px;
+      --shadow:0 18px 50px rgba(31,32,35,.10);
+      --shadow-sm:0 8px 24px rgba(31,32,35,.07);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;background:var(--cream);color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.6;-webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+    .section{padding:64px 0}
+
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.82);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(120,67,255,.12)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+    .brand .star{color:var(--purple)}
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+    .nav-links a{padding:8px 14px;border-radius:18px;font-size:13px;font-weight:700;color:var(--purple-deep);border:1px solid var(--line);background:var(--white)}
+    .nav-links a:hover{background:var(--lilac)}
+
+    /* Hero */
+    .hero{
+      color:#fff;border-radius:0 0 36px 36px;overflow:hidden;
+      background:linear-gradient(135deg,#1f2023 0%,var(--purple-deep) 52%,var(--purple-soft) 100%);
+    }
+    .hero .wrap{padding-top:70px;padding-bottom:74px}
+    .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.82);
+      border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:30px;margin-bottom:22px}
+    h1{font-size:52px;line-height:1.05;letter-spacing:-1px;font-weight:800;margin:0 0 20px}
+    .lede{font-size:19px;line-height:1.55;color:rgba(255,255,255,.88);max-width:760px;margin:0 0 28px}
+    .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+    .chip{font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:9px 14px;border-radius:16px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-block;padding:14px 24px;border-radius:22px;font-weight:800;font-size:15px}
+    .btn-primary{background:#fff;color:var(--purple-deep)}
+    .btn-primary:hover{background:var(--lilac)}
+    .btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+    .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+    /* Stats */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-46px;position:relative;z-index:5}
+    .stat{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+    .stat .num{font-size:38px;font-weight:800;letter-spacing:-1px;color:var(--purple)}
+    .stat .lbl{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+    /* Section titles */
+    .sec-head{margin-bottom:30px}
+    .kicker{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--purple);margin-bottom:10px}
+    h2{font-size:32px;line-height:1.15;letter-spacing:-.6px;font-weight:800;margin:0 0 8px}
+    .sec-sub{color:var(--muted);font-size:16px;max-width:720px;margin:0}
+
+    /* TL;DR */
+    .tldr{background:var(--ink);color:#fff;border-radius:32px}
+    .tldr .kicker{color:#b6a6ff}
+    .tldr h2{color:#fff}
+    .tldr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+    .tl{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px}
+    .tl .n{flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:var(--purple);display:grid;place-items:center;font-weight:800;font-size:15px}
+    .tl p{margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.9)}
+    .tl b{color:#fff}
+
+    /* Cluster cards */
+    .cluster{margin-bottom:14px}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .card .top{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+    .tag{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:5px 10px;border-radius:12px;background:var(--lilac);color:var(--purple-deep)}
+    .tag.cr{background:#ffe6ea;color:#b3123a}
+    .tag.date{background:#eef0f3;color:var(--muted)}
+    .card h3{font-size:18.5px;line-height:1.3;font-weight:800;margin:0 0 10px}
+    .card h3 a:hover{color:var(--purple)}
+    .card .desc{font-size:14.5px;color:var(--muted);margin:0 0 16px}
+    .angle{font-size:14px;line-height:1.5;background:var(--cream);border-left:3px solid var(--purple);border-radius:0 12px 12px 0;padding:12px 14px;margin:0 0 16px;color:var(--ink)}
+    .angle b{color:var(--purple-deep)}
+    .card .link{margin-top:auto;font-size:13.5px;font-weight:800;color:var(--purple)}
+    .card .link:hover{text-decoration:underline}
+    .quote{color:var(--ink);font-style:italic}
+
+    /* Ideas */
+    .ideas{background:linear-gradient(135deg,#fff,#f3effe);border:1px solid var(--line);border-radius:32px}
+    .idea-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px}
+    .idea{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px}
+    .idea .h{font-weight:800;font-size:16px;margin:0 0 6px;color:var(--purple-deep)}
+    .idea p{margin:0;font-size:14.5px;color:var(--muted)}
+
+    /* Footer */
+    footer{background:var(--ink);color:rgba(255,255,255,.7);padding:46px 0;border-radius:36px 36px 0 0;margin-top:20px}
+    .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+    .disc{max-width:640px;font-size:13px;line-height:1.6}
+    footer .brand{color:#fff;margin-bottom:10px}
+    .foot-links{display:flex;gap:10px;flex-wrap:wrap}
+    .foot-links a{padding:8px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:700;color:#fff}
+    .foot-links a:hover{background:rgba(255,255,255,.1)}
+
+    @media (max-width:880px){
+      h1{font-size:36px}
+      .stats{grid-template-columns:repeat(2,1fr);margin-top:24px}
+      .tldr-grid,.cards,.idea-grid{grid-template-columns:1fr}
+      .section{padding:48px 0}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="https://explyt.com" target="_blank">Explyt<span class="star">.</span></a>
+      <div class="nav-links">
+        <a href="#tldr">Highlights</a>
+        <a href="#quality">Quality &amp; debt</a>
+        <a href="#proof">Verification</a>
+        <a href="#review">AI review</a>
+        <a href="#security">Security</a>
+        <a href="#ideas">Content ideas</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">arXiv digest · week of June 9–16, 2026</span>
+      <h1>Risks and quality of<br>AI-generated code</h1>
+      <p class="lede">Fresh research papers from the past week — and why they back our core thesis: AI speeds up coding, but "green tests" alone prove nothing. Explyt verifies guesses with facts from the JetBrains IDE — by actually running the code, not by trusting the model's text.</p>
+      <div class="meta-row">
+        <span class="chip">Source: arXiv.org API</span>
+        <span class="chip">Categories: cs.SE · cs.CR · cs.AI · cs.CL</span>
+        <span class="chip">132 relevant papers this week</span>
+        <span class="chip">~22 selected for the narrative</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tldr">See the selection</a>
+        <a class="btn btn-ghost" href="https://explyt.com" target="_blank">More about Explyt →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="num">10.7×</div><div class="lbl">increase in vulnerable-code generation under malicious context (3.5%→37.4%)</div></div>
+      <div class="stat"><div class="num">+12–60%</div><div class="lbl">gain in AI-evolution metrics — with regressions on new workloads</div></div>
+      <div class="stat"><div class="num">80 / 161</div><div class="lbl">AI-review findings surfaced in only 1 of 5 identical runs</div></div>
+      <div class="stat"><div class="num">104</div><div class="lbl">sources in the survey of LLM-development technical debt</div></div>
+    </div>
+  </div>
+
+  <!-- TL;DR -->
+  <section class="section" id="tldr">
+    <div class="wrap">
+      <div class="tldr section" style="padding:46px 40px">
+        <div class="sec-head">
+          <div class="kicker">TL;DR · 5 takeaways for content</div>
+          <h2>What the science says this week</h2>
+        </div>
+        <div class="tldr-grid">
+          <div class="tl"><div class="n">1</div><p>A survey confirms our central thesis: AI breeds <b>"fast-integration debt"</b> — speed at the expense of quality, with a domino effect.</p></div>
+          <div class="tl"><div class="n">2</div><p><b>Green tests ≠ proof:</b> AI code passes the checks but degrades on unfamiliar workloads and at scale.</p></div>
+          <div class="tl"><div class="n">3</div><p><b>AI review is poorly reproducible:</b> the same scan finds different bugs from run to run.</p></div>
+          <div class="tl"><div class="n">4</div><p><b>Security:</b> context hints raise vulnerable-code generation <b>by 10.7×</b>.</p></div>
+          <div class="tl"><div class="n">5</div><p><b>"Am I keeping up with the pace"</b> is backed by surveys of AI-native development and governance of AI contributions.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. QUALITY -->
+  <section class="section" id="quality">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cluster 1</div>
+        <h2>Quality and technical debt of AI code</h2>
+        <p class="sec-sub">The core of the narrative: the speedup is real, but it carries a measurable hidden cost.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 11</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.14796" target="_blank">Faster Code, Deeper Debt? Technical debt in LLM development</a></h3>
+          <p class="desc">A survey of 104 sources: LLMs amplify code, design and documentation debt and introduce a new kind — <span class="quote">fast-integration debt</span>, where speed is prioritized over quality and triggers a domino effect toward governance debt.</p>
+          <p class="angle"><b>Our angle:</b> the academic foundation for the flagship post. Almost our own tagline: "speed grows, control stays."</p>
+          <a class="link" href="https://arxiv.org/abs/2606.14796" target="_blank">arxiv.org/abs/2606.14796 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag">cs.AI</span><span class="tag date">Jun 14</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.15834" target="_blank">AIChilles: hidden weaknesses in AI-evolved systems</a></h3>
+          <p class="desc">AI-rewritten programs deliver a +12–60% metric gain, yet "may perform worse on unseen workloads and exhibit scalability regressions."</p>
+          <p class="angle"><b>Our angle:</b> a word-for-word confirmation of "the code builds and passes tests, but slows down under load" — about N+1 and heavy queries.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.15834" target="_blank">arxiv.org/abs/2606.15834 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 12</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.14948" target="_blank">Beyond Correctness: architectural understanding in Code LLMs</a></h3>
+          <p class="desc">"Architectural understanding cannot be verified by tests alone" — you need separate judges of quality and conformance to repository conventions.</p>
+          <p class="angle"><b>Our angle:</b> reinforces "green tests alone prove nothing." Explyt relies on the structure and semantics of the project.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.14948" target="_blank">arxiv.org/abs/2606.14948 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 13</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.15283" target="_blank">AI-driven Software Development: toward agentic workflows</a></h3>
+          <p class="desc">Productivity rises but depends on task type and experience; AI artifacts require extra control and governance.</p>
+          <p class="angle"><b>Our angle:</b> material for B2B/CTO — "just give everyone a chat with a model" is unsafe; you need verifiability.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.15283" target="_blank">arxiv.org/abs/2606.15283 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROOF -->
+  <section class="section" id="proof">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cluster 2</div>
+        <h2>"Green tests ≠ proof"</h2>
+        <p class="sec-sub">Grounding, verification and hallucinations: plausible model text is not enough.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 13</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.15122" target="_blank">The Hitchhiker's Guide to Program Analysis, Part III</a></h3>
+          <p class="desc">"A plausible model explanation is not enough to dismiss a bug warning" — reasoning about code behavior must be grounded in formal analysis.</p>
+          <p class="angle"><b>Our angle:</b> an academic phrasing of our tagline "no artifact — no proof."</p>
+          <a class="link" href="https://arxiv.org/abs/2606.15122" target="_blank">arxiv.org/abs/2606.15122 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag cr">cs.CR</span><span class="tag date">Jun 14</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.15762" target="_blank">Snyk VulnBench JS: Can LLMs Find the Same Bugs Twice?</a></h3>
+          <p class="desc">300 repeated scans: AI-review findings are poorly reproducible — 80 of 161 unique ones appeared in only 1 of 5 runs, and only 22 in all five.</p>
+          <p class="angle"><b>Our angle:</b> a model's text answer is unstable, IDE facts are not. "Trust, but verify by running."</p>
+          <a class="link" href="https://arxiv.org/abs/2606.15762" target="_blank">arxiv.org/abs/2606.15762 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 11</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.13918" target="_blank">Detecting hallucinated package imports in AI code</a></h3>
+          <p class="desc">Bayesian calibration of "slopsquat" detectors — model-invented imports (a supply-chain risk).</p>
+          <p class="angle"><b>Our angle:</b> a clear example of the risk. Explyt sees real dependencies and source code, not invented packages.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.13918" target="_blank">arxiv.org/abs/2606.13918 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 10</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.12620" target="_blank">HybridCodeAuthorship: line-level attribution of AI code</a></h3>
+          <p class="desc">A benchmark for determining which lines were written by AI — production codebases have become an AI+human hybrid, and this matters for risk management.</p>
+          <p class="angle"><b>Our angle:</b> "AI-code quality control" as a management task, not a matter of taste.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.12620" target="_blank">arxiv.org/abs/2606.12620 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. REVIEW -->
+  <section class="section" id="review">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cluster 3</div>
+        <h2>AI code review</h2>
+        <p class="sec-sub">Our storyline about a pipeline of reviewers — and why "text-based" review gets fooled.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 11</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.13175" target="_blank">The End of Code Review: Coding Agents Supersede Human Inspection</a></h3>
+          <p class="desc">A provocation by Monperrus: agents have "crossed the threshold," and human review is no longer a mandatory element of the quality pipeline.</p>
+          <p class="angle"><b>Our angle:</b> a controversial hook for discussion. Our counterpoint — an agent needs IDE facts, otherwise it's just more text.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.13175" target="_blank">arxiv.org/abs/2606.13175 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag cr">cs.CR</span><span class="tag date">Jun 11</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.13757" target="_blank">SEVRA-BENCH: social engineering against review agents</a></h3>
+          <p class="desc">Measures how often an auto-reviewer approves a malicious PR when the attacker controls both the code and the pull request text.</p>
+          <p class="angle"><b>Our angle:</b> "text-based" review gets fooled; verification with facts (build, tests, static analysis) is more robust.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.13757" target="_blank">arxiv.org/abs/2606.13757 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag cr">cs.CR</span><span class="tag date">Jun 12</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.14261" target="_blank">Security in a Workflow: role-based agentic architectures</a></h3>
+          <p class="desc">Planner / Analyzer / Fixer / Verifier roles; the analyzer is integrated with static analysis (CodeQL) — grounding review in tools, not LLMs alone.</p>
+          <p class="angle"><b>Our angle:</b> a direct illustration of our "agent + verification tools" approach.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.14261" target="_blank">arxiv.org/abs/2606.14261 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 09</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.10702" target="_blank">Watts and Debts of Agentic Frameworks</a></h3>
+          <p class="desc">Links self-admitted technical debt to the runtime energy consumption of agentic frameworks — the "hidden cost" of bad code is measurable.</p>
+          <p class="angle"><b>Our angle:</b> an additional B2B argument about the hidden costs of AI development.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.10702" target="_blank">arxiv.org/abs/2606.10702 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECURITY -->
+  <section class="section" id="security">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cluster 4</div>
+        <h2>Security of AI-generated code</h2>
+        <p class="sec-sub">Strong number-hooks for risk posts about blind trust in generation.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="top"><span class="tag cr">cs.CR</span><span class="tag date">Jun 09</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.10945" target="_blank">Context-Based Adversarial Attacks on AI Code Generators</a></h3>
+          <p class="desc">2,800 experiments: malicious context raises vulnerable-code generation by 10.7× (from 3.5% to 37.4%), while direct instructions reach up to a 100% success rate.</p>
+          <p class="angle"><b>Our angle:</b> a powerful number-hook for a risk post about blind trust in AI generation.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.10945" target="_blank">arxiv.org/abs/2606.10945 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag cr">cs.CR</span><span class="tag date">Jun 10</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.11817" target="_blank">Grammar-Constrained Decoding Can Jailbreak LLMs</a></h3>
+          <p class="desc">A technique meant to improve generation "reliability" (grammar constraints) itself becomes a jailbreak vector into malicious code.</p>
+          <p class="angle"><b>Our angle:</b> "reliability on paper" is deceptive; you need verification by real behavior.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.11817" target="_blank">arxiv.org/abs/2606.11817 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AI-NATIVE -->
+  <section class="section" id="ainative">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Cluster 5</div>
+        <h2>AI-native development and "am I keeping up"</h2>
+        <p class="sec-sub">Backs the SivaLabs storyline: the pace rises — our answer is "quality is held by facts, not by manual re-checks."</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 11</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.12986" target="_blank">The Rise of AI-Native Software Engineering</a></h3>
+          <p class="desc">A systematic survey of 48 papers (2016–2026): GenAI/LLM/agentic shifts are changing engineers' processes, roles and competencies.</p>
+          <p class="angle"><b>Our angle:</b> support for the "the pace is rising" thesis — our answer is "you're not falling behind if facts hold the quality."</p>
+          <a class="link" href="https://arxiv.org/abs/2606.12986" target="_blank">arxiv.org/abs/2606.12986 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 12</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.14594" target="_blank">Regulating the Machine Contributor: governance in open source</a></h3>
+          <p class="desc">Autonomous AI contributors break processes designed for humans: "2025–2026 incidents, AI-generation noise, platform-level shutdowns."</p>
+          <p class="angle"><b>Our angle:</b> a B2B argument about the manageability and accountability of AI contributions.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.14594" target="_blank">arxiv.org/abs/2606.14594 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 14</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.15828" target="_blank">Configuration Smells in AGENTS.md Files</a></h3>
+          <p class="desc">The first catalog of "smells" in coding-agent config files (AGENTS.md / CLAUDE.md) with automated heuristics to detect them.</p>
+          <p class="angle"><b>Our angle:</b> applied material on "how to configure an agent properly" — we have our own AGENTS.md.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.15828" target="_blank">arxiv.org/abs/2606.15828 →</a>
+        </article>
+
+        <article class="card">
+          <div class="top"><span class="tag">cs.SE</span><span class="tag date">Jun 12</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.14589" target="_blank">When Errors Become Narratives: silent failures in an LLM agent's production</a></h3>
+          <p class="desc">A longitudinal study: 22 incidents, with the meta-pattern of a "silent failure whose error signal never reaches a human" appearing ≥28 times.</p>
+          <p class="angle"><b>Our angle:</b> the importance of error visibility and real observation — debugger, logs, coverage in the IDE.</p>
+          <a class="link" href="https://arxiv.org/abs/2606.14589" target="_blank">arxiv.org/abs/2606.14589 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEAS -->
+  <section class="section" id="ideas">
+    <div class="wrap">
+      <div class="ideas section" style="padding:46px 40px">
+        <div class="sec-head">
+          <div class="kicker">How to use this in content</div>
+          <h2>Quick ideas by format</h2>
+        </div>
+        <div class="idea-grid">
+          <div class="idea">
+            <p class="h">Risk post with a number</p>
+            <p>Pair 10.7× (adversarial) + AI-review instability (Snyk) → "why AI code must be verified by running it, not taken on faith."</p>
+          </div>
+          <div class="idea">
+            <p class="h">B2B / CTO</p>
+            <p>Technical debt (Faster Code, Deeper Debt) + governance + hidden costs (Watts and Debts) → "speed with AI without losing control."</p>
+          </div>
+          <div class="idea">
+            <p class="h">Discussion reply</p>
+            <p>"The End of Code Review" (Monperrus) → our counterpoint about IDE facts and verification by real behavior.</p>
+          </div>
+          <div class="idea">
+            <p class="h">"Am I keeping up" storyline</p>
+            <p>The Rise of AI-Native SE + Regulating the Machine Contributor → "the pace rises, but quality is held by tools, not by manual re-checks."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <div class="brand"><span class="star" style="color:var(--purple-soft)">✦</span> Explyt</div>
+        <p class="disc">Number quotes are taken from arXiv abstracts (preprints, not peer-reviewed). Before publishing, double-check the wording against the primary source and do not ascribe more rigor to the conclusions than the authors claim. Sampling period: June 9–16, 2026. Source: arXiv.org Atom API.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://explyt.com" target="_blank">explyt.com</a>
+        <a href="https://t.me/explyttest" target="_blank">Telegram</a>
+        <a href="https://arxiv.org" target="_blank">arXiv.org</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
